@@ -5,7 +5,8 @@
 #
 # The baseline is NOT plain openwrt/openwrt: it is
 #   kuncy7/openwrt-nss-edma, branch c3po-tag-8021q
-# which is OpenWrt main (2026-10-09) plus the NSS-on-6.18 series: the stmmac
+# which is OpenWrt main (2026-12-21, kernel 6.18.68 as of 2026-12-26) plus the
+# NSS-on-6.18 series: the stmmac
 # data-plane claim API, qca-dwmac-nss, qca8337-nss, the ath11k NSS patches and
 # the nss-tools service.  OpenWrt main dropped qca-nss-dp and qca-ssdk in July
 # 2026, so the older "NSS = nss-dp + ssdk" recipe (mufeng05's PZ-L8 project)
@@ -335,9 +336,10 @@ check 'CONFIG_NSS_DRV_WIFIOFFLOAD_ENABLE=y'
 check 'CONFIG_ATH11K_NSS_SUPPORT=y'
 check 'CONFIG_PACKAGE_ath11k-firmware-ipq5018-qcn6122=y'
 check 'CONFIG_PACKAGE_ipq-wifi-cmcc_rax3000q=y'
-check 'CONFIG_ATH11K_MEM_PROFILE_256M=y'
-# The PR #21 NSS profile is a separate symbol (depends on the two above);
-# without it the 256 MB build keeps the full NSS TX pools / CE5 buffers.
+# ath11k's host memory profile (1G/512M/256M) is chosen at run time from
+# the RAM size by 999-998; the old ATH11K_MEM_PROFILE_256M build symbol no
+# longer exists.  The NSS 256M profile is still a build option and is what
+# shrinks the NSS TX pools / CE5 buffers.
 check 'CONFIG_ATH11K_NSS_MEM_PROFILE_256M=y'
 check 'CONFIG_NSS_MEM_PROFILE_LOW=y'
 # tristate M comments the feed's repository line out of distfeeds.list.
@@ -354,6 +356,8 @@ check 'CONFIG_FEED_argon=m'
 check 'CONFIG_PACKAGE_luci=y'
 check 'CONFIG_PACKAGE_luci-theme-argon=y'
 check 'CONFIG_PACKAGE_luci-app-upnp=y'
+# packages feed ships miniupnpd as two flavours; firewall4 needs nftables.
+check 'CONFIG_PACKAGE_miniupnpd-nftables=y'
 check 'CONFIG_PACKAGE_luci-i18n-base-zh-cn=y'
 # wpad-mbedtls is the full variant (802.11s mesh + 802.11v); only one
 # hostapd/supplicant provider may be selected - they conflict

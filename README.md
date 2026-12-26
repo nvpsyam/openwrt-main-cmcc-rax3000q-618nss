@@ -2,7 +2,7 @@
 
 [English](README.en.md) | 中文
 
-在 **OpenWrt main（主线，内核 6.18.60）** 上，为 **CMCC RAX3000Q / RAX3000-QY**
+在 **OpenWrt main（主线，内核 6.18.68）** 上，为 **CMCC RAX3000Q / RAX3000-QY**
 （IPQ5018 + QCA8337 + QCN6102，256 MB 内存，128 MB SPI-NAND）补齐三件事：
 
 1. **Dosilicon DS35Q1GA / DS35M1GA SPI-NAND 支持** —— 主线 6.18 没有这个厂商的驱动
@@ -151,13 +151,13 @@ EIM/EIF 深度行为（长时间大流量下的端口映射稳定性）未做专
 
 ### 3. `config/cmcc_rax3000q.config`（kconfig 种子）
 
-`Device/cmcc_rax3000q` 单设备 + 256M 档位（`ATH11K_MEM_PROFILE_256M=y`、
+`Device/cmcc_rax3000q` 单设备 + 256M 档位（ath11k 在 <384 MB RAM 时自动选 256M host 档、
 `NSS_MEM_PROFILE_LOW=y`）+ `nss-tools-dwmac` + Wi-Fi offload + 12.5 固件 +
 SQM（装进镜像但默认关闭）。默认包还包含：
 
 - **LuCI**：`luci` 元包、`luci-theme-argon`（第三方，由 `setup.sh` 以本地
   `src-link` feed 提供；bootstrap 仍是默认主题，主题坏了也不会拖垮 Web UI）、`luci-app-upnp` +
-  `miniupnpd`、以及 base/firewall/package-manager/upnp 四个简体中文语言包。
+  `miniupnpd-nftables`、以及 base/firewall/package-manager/upnp 四个简体中文语言包。
 - **LuCI 状态卡**：`15_cpu` / `16_net` / `17_nss` 三张自制首页卡片（CPU 占用、
   各接口网速、NSS 卸载），遵循官方 include 的无状态 `load()`/`render()` 契约
   ——测量窗（CPU 1.2 s、网速/吞吐 1 s）封闭在单次 `load()` 内，刷新、解除
@@ -199,7 +199,7 @@ git clone -b c3po-tag-8021q https://github.com/kuncy7/openwrt-nss-edma.git openw
 # 复现某次 CI 构建时：cd openwrt && git checkout <该次 build-info.txt 的 base_commit>
 
 # 2) 本仓库的板级适配
-git clone https://github.com/azitak/openwrt-main-cmcc-rax3000q-nss.git rax3000q
+git clone https://github.com/sunlu/openwrt-main-cmcc-rax3000q-618nss.git rax3000q
 bash rax3000q/scripts/setup.sh ./openwrt     # 打补丁 + 装文件 + feeds + 种子 + 校验
 
 # 3) 编译
@@ -227,6 +227,11 @@ push / PR 都**不会**编译（一次完整镜像约 90 分钟，改文档不�
 
 默认编译并发布 Release（`build-YYYYMMDD_HHMMSS`）。基线默认**跟随 `c3po-tag-8021q`
 分支头**（每次构建取上游最新）；需要可复现时用 `base_ref` 固定 commit。
+
+在 fork 中首次使用 Actions 时，需要先确认仓库已启用 Actions，并把
+**Settings → Actions → General → Workflow permissions** 设为
+**Read and write permissions**（发布 Release 需要 `contents: write`；
+若只要构建产物和 artifact，可触发时把 `make_release` 设为 false）。
 
 ---
 
