@@ -102,7 +102,7 @@ WMI 永远不 ready（上一版 25.12 在真机上踩过）。
 |---|---|
 | `etc/config/wireless` | 两个射频开机即启用，SSID `RAX3000Q-2G/-5G`，开放网络，country CN，2.4G HE40 / 5G HE160；带完整的 11k / 11v / 11r 选项（11r 需加密，见下文） |
 | `etc/apk/repositories.d/distfeeds.list` | 覆盖构建时生成的源列表，指向中科大 USTC 镜像 |
-| `etc/uci-defaults/99-rax3000q-firstboot` | 从首版镜像**保留配置** sysupgrade 时，`/etc/config/wireless`（0 字节）和 `/etc/rc.local` 都在 `keep.d/base-files-essential` 里，会被旧版盖住新文件；脚本从 `/rom` 恢复无线配置、按运行时 sysfs 校正 radio path，并补回 rc.local 里的 netlink 加载行 |
+| `etc/uci-defaults/99-rax3000q-firstboot` | 从首版镜像**保留配置** sysupgrade 时，`/etc/config/wireless`（0 字节）和 `/etc/rc.local` 都在 `keep.d/base-files-essential` 里，会被旧版盖住新文件；脚本从 `/rom` 恢复无线配置、按运行时 sysfs 校正 radio path，补回 rc.local 里的 netlink 加载行；并在 `wireless.radioN` 没有 `macaddr_base`/`macaddr` 时，从 `0:art` 偏移 `0x6` 的 LAN MAC 派生 `radio0 = base+2`、`radio1 = base+3`（重置配置后自动恢复，已有配置不覆盖） |
 | `etc/rc.local` | 开机末段 `modprobe qca-nss-netlink`。这个 kmod 故意没有 `AUTOLOAD`（放 `/etc/modules.d` 会让 kmodloader 在 NSS 服务 arm 端口之前把 `qca-nss-drv` 拉起来）；不加载它 `nssinfo` 的每个 netlink mcast group 都报 `-22`，而数据面转发本身完全正常 |
 | `etc/uci-defaults/16-rax3000q-fullcone` | 打开 fullcone 总开关和所有 masq zone 的 fullcone（见 2c）；uci-defaults 每次刷机后重新执行，关掉的用户会在下次升级时恢复默认 |
 

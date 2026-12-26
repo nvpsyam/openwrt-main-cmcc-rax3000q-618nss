@@ -425,6 +425,11 @@ for k in ieee80211k rrm_neighbor_report bss_transition wnm_sleep_mode ieee80211r
     grep -q "option $k " "$WIFI" ||
         { say2file "  MISSING  802.11k/v/r option '$k' in wireless config"; missing=1; }
 done
+FIRSTBOOT="$OW/files/etc/uci-defaults/99-rax3000q-firstboot"
+grep -q 'mtd_get_mac_binary 0:art 0x6' "$FIRSTBOOT" ||
+    { say2file "  MISSING  ART MAC base read in 99-rax3000q-firstboot"; missing=1; }
+grep -q 'macaddr_base' "$FIRSTBOOT" ||
+    { say2file "  MISSING  WiFi macaddr_base seeding in 99-rax3000q-firstboot"; missing=1; }
 grep -q '^PKG_FIXUP:=autoreconf' "$OW/package/libs/libnftnl/Makefile" ||
     { say2file "  MISSING  PKG_FIXUP:=autoreconf in libnftnl (fullcone patch needs it)"; missing=1; }
 grep -q '^# BEGIN openwrt-sonic-fullcone' "$OW/feeds/luci/applications/luci-app-firewall/po/zh_Hans/firewall.po" ||
