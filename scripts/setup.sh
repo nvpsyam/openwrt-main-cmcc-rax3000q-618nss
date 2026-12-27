@@ -358,7 +358,13 @@ check 'CONFIG_PACKAGE_luci-theme-argon=y'
 check 'CONFIG_PACKAGE_luci-app-upnp=y'
 # packages feed ships miniupnpd as two flavours; firewall4 needs nftables.
 check 'CONFIG_PACKAGE_miniupnpd-nftables=y'
+check 'CONFIG_PACKAGE_luci-proto-wireguard=y'
+check 'CONFIG_PACKAGE_wireguard-tools=y'
+check 'CONFIG_PACKAGE_kmod-wireguard=y'
+check 'CONFIG_PACKAGE_luci-app-ttyd=y'
+check 'CONFIG_PACKAGE_ttyd=y'
 check 'CONFIG_PACKAGE_luci-i18n-base-zh-cn=y'
+check 'CONFIG_PACKAGE_luci-i18n-ttyd-zh-cn=y'
 # wpad-mbedtls is the full variant (802.11s mesh + 802.11v); only one
 # hostapd/supplicant provider may be selected - they conflict
 check 'CONFIG_PACKAGE_wpad-mbedtls=y'

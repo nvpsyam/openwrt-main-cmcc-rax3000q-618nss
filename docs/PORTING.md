@@ -238,7 +238,7 @@ wifi-scripts `iface_roaming()` 有 `if (!ieee80211r || wpa < 2) return`，
 之前注释里"会拉 luci-app-nss / nss-tools 冲突"是错的——那个 feed 里没有
 `luci-app-nss`，且 `nss-tools` 在 ipq50xx 上是 `@BROKEN`。已加 `luci`、
 `luci-theme-argon`（jerrykuku master，有 ucode 模板、`PKG_RELEASE=20261106`，
-作为 `argon` feed）、`luci-app-upnp` + `miniupnpd-nftables`（feed 已把 miniupnpd 拆成 iptables/nftables 两个变体，firewall4 用后者）、四个 zh_Hans 语言包。
+作为 `argon` feed）、`luci-app-upnp` + `miniupnpd-nftables`（feed 已把 miniupnpd 拆成 iptables/nftables 两个变体，firewall4 用后者）、`luci-proto-wireguard` + `wireguard-tools` + `kmod-wireguard`、`luci-app-ttyd` + `ttyd`，以及 base/firewall/package-manager/upnp/ttyd 五个 zh_Hans 语言包（`luci-proto-wireguard` 的文案在 luci-base 的 zh_Hans 翻译中，由 `luci-i18n-base-zh-cn` 覆盖）。
 bootstrap 保持默认主题，argon 只作为可选项。
 
 **SONiC fullcone NAT**：`mufeng05/openwrt-sonic-fullcone`（内核 6.18 支持）。

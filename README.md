@@ -162,7 +162,9 @@ SQM（装进镜像但默认关闭）。默认包还包含：
 
 - **LuCI**：`luci` 元包、`luci-theme-argon`（第三方，由 `setup.sh` 以本地
   `src-link` feed 提供；bootstrap 仍是默认主题，主题坏了也不会拖垮 Web UI）、`luci-app-upnp` +
-  `miniupnpd-nftables`、以及 base/firewall/package-manager/upnp 四个简体中文语言包。
+  `miniupnpd-nftables`、`luci-proto-wireguard`（带 `wireguard-tools` + `kmod-wireguard`）、
+  `luci-app-ttyd`（带 `ttyd`），以及 base/firewall/package-manager/upnp/ttyd 五个简体中文语言包
+  （WireGuard 协议页文案合并在 `luci-base` 的 zh_Hans 翻译里，由 `luci-i18n-base-zh-cn` 覆盖）。
 - **LuCI 状态卡**：`15_cpu` / `16_net` / `17_nss` 三张自制首页卡片（CPU 占用、
   各接口网速、NSS 卸载），遵循官方 include 的无状态 `load()`/`render()` 契约
   ——测量窗（CPU 1.2 s、网速/吞吐 1 s）封闭在单次 `load()` 内，刷新、解除

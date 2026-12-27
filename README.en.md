@@ -95,8 +95,10 @@ DFS CAC before the 5 GHz beacon appears; HE80 avoids that.
 **apk mirror**: this is a SNAPSHOT image. TUNA explicitly does not mirror
 snapshots (only releases), so the sources point at USTC, an OpenWrt tier-1
 mirror in China; all four indexes were checked. `luci`, `luci-theme-argon`
-(a local src-link feed), `luci-app-upnp` and four zh_Hans i18n packages are in
-the image; bootstrap stays the default theme.
+(a local src-link feed), `luci-app-upnp`, `luci-proto-wireguard` (with
+`wireguard-tools` + `kmod-wireguard`), `luci-app-ttyd` (with `ttyd`), and five
+zh_Hans i18n packages are in the image; bootstrap stays the default theme.
+WireGuard protocol translations are part of luci-base's zh_Hans catalog.
 
 **SONiC fullcone NAT**: the kernel/fw4/libnftnl/nftables/LuCI patches from
 `mufeng05/openwrt-sonic-fullcone` are built in (6.18 supported, verified to
