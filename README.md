@@ -101,7 +101,7 @@ wlan 接口、`/etc/config/wireless` 是 0 字节。补丁给这块板加了两�
 开头就是它自己的 RF 表，改 0x0e–0x13 会让固件在 `phyrf_reset.c` 断言、
 WMI 永远不 ready（上一版 25.12 在真机上踩过）。
 
-`files/` 里的五个文件随镜像进入 rootfs：
+`files/` 里随镜像进入 rootfs 的主要文件：
 
 | 文件 | 作用 |
 |---|---|
@@ -110,6 +110,7 @@ WMI 永远不 ready（上一版 25.12 在真机上踩过）。
 | `etc/uci-defaults/99-rax3000q-firstboot` | 从首版镜像**保留配置** sysupgrade 时，`/etc/config/wireless`（0 字节）和 `/etc/rc.local` 都在 `keep.d/base-files-essential` 里，会被旧版盖住新文件；脚本从 `/rom` 恢复无线配置、按运行时 sysfs 校正 radio path，补回 rc.local 里的 netlink 加载行；并在 `wireless.radioN` 没有 `macaddr_base`/`macaddr` 时，从 `0:art` 偏移 `0x6` 的 LAN MAC 派生 `radio0 = base+2`、`radio1 = base+3`（重置配置后自动恢复，已有配置不覆盖） |
 | `etc/rc.local` | 开机末段 `modprobe qca-nss-netlink`。这个 kmod 故意没有 `AUTOLOAD`（放 `/etc/modules.d` 会让 kmodloader 在 NSS 服务 arm 端口之前把 `qca-nss-drv` 拉起来）；不加载它 `nssinfo` 的每个 netlink mcast group 都报 `-22`，而数据面转发本身完全正常 |
 | `etc/uci-defaults/16-rax3000q-fullcone` | 打开 fullcone 总开关和所有 masq zone 的 fullcone（见 2c）；uci-defaults 每次刷机后重新执行，关掉的用户会在下次升级时恢复默认 |
+| `etc/uci-defaults/17-rax3000q-leds` | 默认把蓝色状态灯 `blue:status` 设为 `default-on`（`power`），通电/运行时可见；`green:wan` 仍由 `01_leds` 配成 WAN netdev trigger。已有 `blue:status` 的 LED 配置不会被覆盖 |
 
 ### 2c. SONiC fullcone NAT（`openwrt/tree/` 的内核与用户态补丁）
 

@@ -187,7 +187,9 @@ URL（`CONFIG_FEED_nss=m` 修）；`nssinfo` 全组 `-22` 是 `qca-nss-netlink.k
 `ubi.mtd=rootfs` 在 cmdline 里出现两次导致的重复 attach（第一次已成功，
 第二次 `-EBUSY`，无害）；蓝/红 status LED 常灭是 DTS 设计
 （`led-failsafe=blue`、`led-upgrade=blue`、`led-boot=red`、运行中=`green:wan`），
-绿灯有 netdev trigger 且链路 up 时亮，属正常。
+绿灯有 netdev trigger 且链路 up 时亮，属正常。为了让运行状态在 WAN 未连通时
+也可见，`files/etc/uci-defaults/17-rax3000q-leds` 默认把 `blue:status` 配成
+`default-on`（power），已有 `blue:status` 配置时不覆盖。
 
 ## 5b. 第二轮改动与待确认
 

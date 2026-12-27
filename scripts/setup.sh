@@ -389,6 +389,7 @@ for f in \
   "$OW/files/etc/config/wireless" \
   "$OW/files/etc/uci-defaults/99-rax3000q-firstboot" \
   "$OW/files/etc/uci-defaults/16-rax3000q-fullcone" \
+  "$OW/files/etc/uci-defaults/17-rax3000q-leds" \
   "$OW/files/etc/rc.local" \
   "$OW/target/linux/generic/hack-6.18/984-add-sonic-fullcone-support.patch" \
   "$OW/target/linux/generic/hack-6.18/987-sonic-fullcone-fix-races-and-drops.patch" \
@@ -452,6 +453,11 @@ grep -q '^# BEGIN openwrt-sonic-fullcone' "$OW/feeds/luci/applications/luci-app-
 # 'fullcone=1"' only matches the correct unquoted write.
 grep -q 'fullcone=1"' "$OW/files/etc/uci-defaults/16-rax3000q-fullcone" ||
     { say2file "  MISSING  unquoted zone fullcone enable in 16-rax3000q-fullcone"; missing=1; }
+LEDS="$OW/files/etc/uci-defaults/17-rax3000q-leds"
+grep -q "sysfs='blue:status'" "$LEDS" ||
+    { say2file "  MISSING  blue:status power LED in 17-rax3000q-leds"; missing=1; }
+grep -q "trigger='default-on'" "$LEDS" ||
+    { say2file "  MISSING  default-on trigger in 17-rax3000q-leds"; missing=1; }
 grep -q 'return -ENOENT' "$OW/feeds/nss/nss-userspace-oss/patches/0040-nssinfo-tolerate-missing-nl-subsystems.patch" ||
     { say2file "  MISSING  nssinfo -ENOENT fix in the nss feed patch"; missing=1; }
 DIST="$OW/files/etc/apk/repositories.d/distfeeds.list"
