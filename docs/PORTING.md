@@ -397,6 +397,25 @@ sed）。每次改动设备上的 Web 文件都要掀一版（当前 `.r4`），
   仓库设置里打开 Workflow 的 Read and write permissions（或触发时
   `make_release=false`）。
 
+## 5i. 单 rootfs 分区与 sysupgrade 修复（2026-12-27）
+
+真机确认：这台 RAX3000Q 把 `rootfs` 与 `rootfs_1` 合并成了一个大的 `rootfs`
+分区（`/proc/mtd` 只有 mtd15 `rootfs`，没有 `rootfs_1`）。上游
+`target/linux/qualcommax/ipq50xx/base-files/lib/upgrade/platform.sh` 把
+`cmcc,rax3000q` 和 elecom/iodata 机型放在同一分支，调用
+`elecom_upgrade_prepare` → `smempart_next_root()` 需要同时存在 `rootfs` 和
+`rootfs_1`，于是报 “failed to get next root...” 并走
+`nand_do_upgrade_failed` 直接重启，`sysupgrade -n` 不写入任何内容。
+
+修复：新增 `openwrt/0004-cmcc-rax3000q-sysupgrade-single-rootfs.patch`，把
+`cmcc,rax3000q` 拆成独立分支：`CI_UBIPART="rootfs"` +
+`nand_do_upgrade "$1"`；`scripts/setup.sh` 增加对应校验（独立 `cmcc,rax3000q)`
+分支存在、不能再出现在 elecom 的 `cmcc,rax3000q|` 组里）。
+
+真机验证：临时在旧系统 overlay 应用该修改后 `sysupgrade -n` 成功写入并重启；
+全新配置下有线 MAC 从 `0:art` 读取、Wi-Fi `macaddr_base` 由
+`99-rax3000q-firstboot` 从 ART 自动派生为 `LAN+2`/`LAN+3`，overlay 为空。
+
 ## 6. 已知风险
 
 - **wifili 已在本板验证**（5G HE160 站点关联 1921.5 Mbit/s、4300 万包 TX 走

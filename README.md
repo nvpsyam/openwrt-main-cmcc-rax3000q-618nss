@@ -44,11 +44,16 @@ CPU 链路：**QCA8337 port0 --SGMII--> gmac1（`eth0`）**。gmac0（内部 GE 
 
 下面六类，全部可审：
 
-### 1. `openwrt/0001-*.patch` / `0002-*.patch` / `0003-*.patch`（改基线已有的文件）
+### 1. `openwrt/0001-*.patch` / `0002-*.patch` / `0003-*.patch` / `0004-*.patch`（改基线已有的文件）
 
 0001 改 `ipq50xx.mk`、板级 DTS 和 `11-ath11k-caldata` 三个文件；0002 给
 `package/libs/libnftnl/Makefile` 加 `PKG_FIXUP:=autoreconf`（fullcone 补丁需要）；
-0003 裁掉内核里用不到的 built-in（JFFS2、BPF syscall/JIT，省约 0.6-0.8 MiB）。
+0003 裁掉内核里用不到的 built-in（JFFS2、BPF syscall/JIT，省约 0.6-0.8 MiB）；
+0004 修复 `platform.sh` 的 `cmcc,rax3000q` 升级分支 —— 本机把 `rootfs` 与
+`rootfs_1` 合并成单个大 `rootfs` 分区（`/proc/mtd` 里没有 `rootfs_1`），
+上游把它归到 `elecom_upgrade_prepare` 分支会因 `smempart_next_root` 找不到
+`rootfs_1` 而直接重启失败；补丁改成独立分支，设 `CI_UBIPART="rootfs"` 后直接
+`nand_do_upgrade`。
 
 - `target/linux/qualcommax/image/ipq50xx.mk`
   `Device/cmcc_rax3000q` 补上 `DEVICE_PACKAGES := ath11k-firmware-ipq5018-qcn6122

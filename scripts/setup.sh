@@ -416,6 +416,13 @@ grep -q 'caldata_extract "0:art" 0x1000 0x20000' "$CAL" ||
     { say2file "  MISSING  2.4 GHz caldata offset 0x1000"; missing=1; }
 grep -q 'caldata_extract "0:art" 0x26800 0x20000' "$CAL" ||
     { say2file "  MISSING  5 GHz caldata offset 0x26800"; missing=1; }
+PLATFORM="$OW/target/linux/qualcommax/ipq50xx/base-files/lib/upgrade/platform.sh"
+grep -q '^[[:space:]]*cmcc,rax3000q)' "$PLATFORM" ||
+    { say2file "  MISSING  standalone cmcc,rax3000q sysupgrade case in platform.sh"; missing=1; }
+if grep -q 'cmcc,rax3000q|' "$PLATFORM"; then
+    say2file "  FORBIDDEN  cmcc,rax3000q still grouped with elecom/rootfs_1 in platform.sh"
+    missing=1
+fi
 grep -q 'config wifi-device' "$OW/files/etc/config/wireless" ||
     { say2file "  MISSING  radios in files/etc/config/wireless"; missing=1; }
 grep -q 'qca-nss-netlink' "$OW/files/etc/rc.local" ||
