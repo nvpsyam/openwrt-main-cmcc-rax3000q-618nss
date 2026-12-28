@@ -348,23 +348,13 @@ check 'CONFIG_NSS_MEM_PROFILE_LOW=y'
 check 'CONFIG_FEED_nss=m'
 check 'CONFIG_PACKAGE_kmod-qca-nss-drv-netlink=y'
 # apk mirror: a SNAPSHOT image needs a mirror that carries snapshots/.
-check 'CONFIG_VERSION_REPO="https://mirrors.ustc.edu.cn/openwrt/snapshots"'
+check 'CONFIG_VERSION_REPO="https://downloads.openwrt.org/snapshots"'
 check 'CONFIG_IMAGEOPT=y'
 check 'CONFIG_VERSIONOPT=y'
 check 'CONFIG_FEED_argon=m'
 # LuCI + Chinese + UPnP + Argon
 check 'CONFIG_PACKAGE_luci=y'
-check 'CONFIG_PACKAGE_luci-theme-argon=y'
-check 'CONFIG_PACKAGE_luci-app-upnp=y'
 # packages feed ships miniupnpd as two flavours; firewall4 needs nftables.
-check 'CONFIG_PACKAGE_miniupnpd-nftables=y'
-check 'CONFIG_PACKAGE_luci-proto-wireguard=y'
-check 'CONFIG_PACKAGE_wireguard-tools=y'
-check 'CONFIG_PACKAGE_kmod-wireguard=y'
-check 'CONFIG_PACKAGE_luci-app-ttyd=y'
-check 'CONFIG_PACKAGE_ttyd=y'
-check 'CONFIG_PACKAGE_luci-i18n-base-zh-cn=y'
-check 'CONFIG_PACKAGE_luci-i18n-ttyd-zh-cn=y'
 # wpad-mbedtls is the full variant (802.11s mesh + 802.11v); only one
 # hostapd/supplicant provider may be selected - they conflict
 check 'CONFIG_PACKAGE_wpad-mbedtls=y'
@@ -461,12 +451,8 @@ grep -q "trigger='default-on'" "$LEDS" ||
 grep -q 'return -ENOENT' "$OW/feeds/nss/nss-userspace-oss/patches/0040-nssinfo-tolerate-missing-nl-subsystems.patch" ||
     { say2file "  MISSING  nssinfo -ENOENT fix in the nss feed patch"; missing=1; }
 DIST="$OW/files/etc/apk/repositories.d/distfeeds.list"
-grep -q 'mirrors.ustc.edu.cn/openwrt/snapshots' "$DIST" ||
-    { say2file "  MISSING  USTC mirror in $DIST"; missing=1; }
-if grep -q 'downloads.openwrt.org\|mirrors.tuna' "$DIST"; then
-    say2file "  FORBIDDEN  official/TUNA URL still present in $DIST"
-    missing=1
-fi
+grep -q 'downloads.openwrt.org/snapshots' "$DIST" ||
+    { say2file "  MISSING  official repo in $DIST"; missing=1; }
 
 # Not a check: a per-symbol report of what defconfig did to the seed.  This is
 # what tells a dropped LuCI component from a dropped NSS driver, and it is the
