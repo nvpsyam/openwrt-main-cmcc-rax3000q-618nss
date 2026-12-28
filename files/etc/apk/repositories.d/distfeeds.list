@@ -4,7 +4,9 @@
 # All four indexes were checked to exist (HTTP 200).  Note that kmod packages
 # cannot come from here: this kernel is custom (6.18.68 + NSS patches) and has
 # a different vermagic.  Add kmods to config/cmcc_rax3000q.config and rebuild.
-https://mirrors.ustc.edu.cn/openwrt/snapshots/targets/qualcommax/ipq50xx/packages/packages.adb
-https://mirrors.ustc.edu.cn/openwrt/snapshots/packages/aarch64_cortex-a53/base/packages.adb
-https://mirrors.ustc.edu.cn/openwrt/snapshots/packages/aarch64_cortex-a53/luci/packages.adb
-https://mirrors.ustc.edu.cn/openwrt/snapshots/packages/aarch64_cortex-a53/packages/packages.adb
+https://downloads.openwrt.org/snapshots/targets/qualcommax/ipq50xx/packages/packages.adb
+https://downloads.openwrt.org/snapshots/packages/aarch64_cortex-a53/base/packages.adb
+https://downloads.openwrt.org/snapshots/packages/aarch64_cortex-a53/luci/packages.adb
+https://downloads.openwrt.org/snapshots/packages/aarch64_cortex-a53/packages/packages.adb
+https://downloads.openwrt.org/snapshots/packages/aarch64_cortex-a53/routing/packages.adb
+https://downloads.openwrt.org/snapshots/packages/aarch64_cortex-a53/telephony/packages.adb
